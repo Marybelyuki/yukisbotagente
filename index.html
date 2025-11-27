@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iCurs@ Consultoría y Formación de Talento</title>
+  <meta name="description" content="Consultoría y formación de talento en tecnología: Canva, ChatGPT, WhatsApp Business, Redes Sociales, IA y más. Recursos, cursos y acompañamiento para empresas y profesionistas." />
+  <meta name="theme-color" content="#6D28D9" />
+
+  <!-- Tailwind CSS CDN (required) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root{
+      --brand-violet:#6D28D9; /* morado favorito */
+      --brand-violet-2:#A855F7;
+      --brand-cyan:#06B6D4;
+      --brand-emerald:#10B981;
+      --brand-amber:#F59E0B;
+      --brand-rose:#F43F5E;
+      --ink:#0B0B12;
+      --paper:#ffffff;
+      --muted:#111827;
+      --card:#0b0b12;
+    }
+
+    html{scroll-behavior:smooth;}
+
+    /* Ultra subtle grain + glow */
+    .grain:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(168,85,247,.25), transparent 60%),
+        radial-gradient(900px 700px at 85% 15%, rgba(6,182,212,.18), transparent 55%),
+        radial-gradient(900px 700px at 70% 90%, rgba(16,185,129,.15), transparent 60%),
+        radial-gradient(900px 700px at 15% 85%, rgba(245,158,11,.12), transparent 50%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+      mix-blend-mode:normal;
+      filter:saturate(1.1);
+    }
+
+    .noise:after{
+      content:"";
+      position:fixed;
+      inset:-10%;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(%23n)" opacity=".28"/></svg>');
+      opacity:.06;
+      pointer-events:none;
+      z-index:0;
+      transform:translateZ(0);
+    }
+
+    /* Glass */
+    .glass{
+      background:color-mix(in oklab, rgba(255,255,255,.72), transparent 25%);
+      border:1px solid color-mix(in oklab, rgba(255,255,255,.55), transparent 40%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .dark .glass{
+      background:color-mix(in oklab, rgba(10,10,16,.55), transparent 25%);
+      border:1px solid color-mix(in oklab, rgba(255,255,255,.12), transparent 50%);
+    }
+
+    /* Fancy gradient text */
+    .gradtext{
+      background: linear-gradient(90deg, var(--brand-violet), var(--brand-violet-2), var(--brand-cyan), var(--brand-emerald));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .ringbrand{
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.10) inset,
+        0 0 0 1px rgba(109,40,217,.20),
+        0 30px 80px rgba(109,40,217,.18),
+        0 18px 40px rgba(6,182,212,.08);
+    }
+
+    .dark .ringbrand{
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.08) inset,
+        0 0 0 1px rgba(168,85,247,.18),
+        0 30px 80px rgba(168,85,247,.14),
+        0 18px 40px rgba(6,182,212,.07);
+    }
+
+    /* Animated gradient border */
+    .gradborder{
+      position:relative;
+      isolation:isolate;
+    }
+    .gradborder:before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius:inherit;
+      padding:1px;
+      background: linear-gradient(120deg, rgba(109,40,217,.9), rgba(168,85,247,.85), rgba(6,182,212,.8), rgba(16,185,129,.7));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite: exclude;
+      z-index:-1;
+      filter:saturate(1.1);
+      opacity:.95;
+    }
+
+    /* Smooth reveal */
+    .reveal{opacity:0; transform: translateY(12px) scale(.99);}
+    .reveal.show{opacity:1; transform:none; transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);} 
+
+    /* Floating decor */
+    @keyframes floaty{0%{transform:translateY(0)} 50%{transform:translateY(-10px)} 100%{transform:translateY(0)}}
+    @keyframes drift{0%{transform:translate(0,0)} 50%{transform:translate(10px,-8px)} 100%{transform:translate(0,0)}}
+
+    .floaty{animation: floaty 5s ease-in-out infinite;}
+    .drift{animation: drift 7s ease-in-out infinite;}
+
+    /* Focus accessibility */
+    :focus-visible{outline: 2px solid color-mix(in oklab, var(--brand-cyan), white 15%); outline-offset: 2px; border-radius: 10px;}
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto;}
+      .floaty,.drift{animation:none;}
+      .reveal{opacity:1; transform:none;}
+    }
+  </style>
+</head>
+<body class="grain noise bg-white text-slate-900 dark:bg-[#070714] dark:text-slate-100 selection:bg-violet-500/30 selection:text-slate-900 dark:selection:text-white">
+  <!-- Background layer management -->
+  <div class="relative z-[1]">
+
+    <!-- Top announcement bar -->
+    <div class="hidden sm:block border-b border-slate-200/70 dark:border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-2 text-xs flex items-center justify-between">
+        <p class="text-slate-700 dark:text-slate-300">
+          <span class="font-semibold">Nuevo:</span> Ruta de aprendizaje IA + WhatsApp Business + Redes Sociales en 30 días.
+        </p>
+        <div class="flex items-center gap-3">
+          <a class="hover:underline" href="#recursos">Recursos</a>
+          <span class="text-slate-400 dark:text-slate-500">•</span>
+          <a class="hover:underline" href="#planes">Planes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50">
+      <div class="border-b border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-[#070714]/65 backdrop-blur-xl">
+        <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between gap-3">
+          <a href="#top" class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl gradborder grid place-items-center bg-white/60 dark:bg-white/5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2l2.6 6.2L21 10l-6.4 1.2L12 18l-2.6-6.8L3 10l6.4-1.8L12 2z" stroke="url(#g)" stroke-width="1.7" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="g" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6D28D9"/>
+                    <stop offset=".45" stop-color="#A855F7"/>
+                    <stop offset="1" stop-color="#06B6D4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-extrabold tracking-tight">iCurs@</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Consultoría y Formación de Talento</div>
+            </div>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-1 text-sm">
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#servicios">Servicios</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#cursos">Cursos</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#recursos">Recursos</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#metodo">Método</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#casos">Resultados</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#planes">Planes</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#faq">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <button id="themeBtn" class="h-10 px-3 rounded-xl glass ringbrand hover:scale-[1.01] active:scale-[.99] transition" aria-label="Cambiar tema">
+              <span class="inline-flex items-center gap-2 text-sm">
+                <span id="themeIcon" aria-hidden="true">◐</span>
+                <span class="hidden sm:inline" id="themeLabel">Tema</span>
+              </span>
+            </button>
+
+            <button id="authOpen" class="h-10 px-4 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold hover:opacity-95 active:opacity-90 transition">
+              Entrar
+            </button>
+
+            <button id="mobileBtn" class="lg:hidden h-10 w-10 rounded-xl glass ringbrand grid place-items-center" aria-label="Abrir menú">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="lg:hidden hidden border-t border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-[#070714]/65 backdrop-blur-xl">
+          <div class="mx-auto max-w-7xl px-4 py-3 grid gap-2 text-sm">
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#servicios">Servicios</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#cursos">Cursos</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#recursos">Recursos</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#metodo">Método</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#casos">Resultados</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#planes">Planes</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5" href="#faq">FAQ</a>
+            <div class="pt-2 flex items-center gap-2">
+              <a class="flex-1 h-10 grid place-items-center rounded-xl bg-emerald-500 text-white font-semibold" href="https://wa.me/526865909583" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="flex-1 h-10 grid place-items-center rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold" href="#planes">Ver planes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="top" class="relative">
+      <section class="mx-auto max-w-7xl px-4 pt-10 sm:pt-14 pb-10 sm:pb-16">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass ringbrand text-xs">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span class="text-slate-700 dark:text-slate-200">Consultoría + Capacitación + Recursos listos para usar</span>
+              <span class="px-2 py-0.5 rounded-full bg-violet-600 text-white">2025</span>
+            </div>
+
+            <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+              Acelera tu talento digital con
+              <span class="gradtext">IA, Diseño y Marketing</span>
+              sin fricción.
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-xl">
+              En <span class="font-semibold">iCurs@</span> formamos equipos y profesionistas en herramientas actuales:
+              <span class="font-semibold">Canva, ChatGPT, WhatsApp Business, Redes Sociales e IAs</span>.
+              Aprende con rutas claras, acompañamiento y materiales listos para implementar.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="#planes" class="h-12 px-5 rounded-xl bg-violet-600 text-white font-semibold grid place-items-center hover:bg-violet-500 active:bg-violet-700 transition">
+                Ver planes & rutas
+              </a>
+              <a href="https://wa.me/526865909583" target="_blank" rel="noopener" class="h-12 px-5 rounded-xl glass ringbrand font-semibold grid place-items-center hover:scale-[1.01] active:scale-[.99] transition">
+                Hablar por WhatsApp
+              </a>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-3 max-w-lg">
+              <div class="rounded-2xl glass ringbrand p-4">
+                <div class="text-sm font-semibold">Rutas</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">De 7, 14 y 30 días</div>
+              </div>
+              <div class="rounded-2xl glass ringbrand p-4">
+                <div class="text-sm font-semibold">Workshops</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">Para equipos & empresas</div>
+              </div>
+              <div class="rounded-2xl glass ringbrand p-4">
+                <div class="text-sm font-semibold">Recursos</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">PDF + plantillas</div>
+              </div>
+            </div>
+
+            <div class="mt-7 flex items-center gap-4 text-sm">
+              <div class="flex -space-x-2">
+                <div class="h-9 w-9 rounded-full grid place-items-center bg-violet-200 text-violet-900 dark:bg-white/10 dark:text-white ring-2 ring-white dark:ring-[#070714]">AI</div>
+                <div class="h-9 w-9 rounded-full grid place-items-center bg-cyan-200 text-cyan-900 dark:bg-white/10 dark:text-white ring-2 ring-white dark:ring-[#070714]">SM</div>
+                <div class="h-9 w-9 rounded-full grid place-items-center bg-emerald-200 text-emerald-900 dark:bg-white/10 dark:text-white ring-2 ring-white dark:ring-[#070714]">WA</div>
+              </div>
+              <div class="text-slate-700 dark:text-slate-300">
+                <span class="font-semibold">+100</span> ideas accionables por ruta • <span class="font-semibold">Plantillas listas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero visual -->
+          <div class="relative reveal">
+            <div class="absolute -inset-6 rounded-[28px] bg-gradient-to-br from-violet-500/20 via-cyan-400/10 to-emerald-400/10 blur-2xl"></div>
+
+            <div class="relative rounded-[28px] gradborder bg-white/60 dark:bg-white/5 overflow-hidden ringbrand">
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="h-2.5 w-2.5 rounded-full bg-rose-500"></div>
+                    <div class="h-2.5 w-2.5 rounded-full bg-amber-500"></div>
+                    <div class="h-2.5 w-2.5 rounded-full bg-emerald-500"></div>
+                  </div>
+                  <div class="text-xs text-slate-600 dark:text-slate-400">iCurs@ Studio</div>
+                </div>
+
+                <div class="mt-5 grid grid-cols-12 gap-4">
+                  <div class="col-span-12 sm:col-span-7 rounded-2xl bg-slate-950/5 dark:bg-white/5 p-4 relative overflow-hidden">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400">Asistente IA</div>
+                        <div class="mt-1 font-semibold">Genera un plan de contenidos</div>
+                      </div>
+                      <div class="h-10 w-10 rounded-xl bg-violet-600 text-white grid place-items-center">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5 5l-2-2M21 21l-2-2M19 5l2-2M5 19l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                          <path d="M12 7a5 5 0 1 0 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="mt-4 space-y-2 text-sm">
+                      <div class="rounded-xl bg-white/70 dark:bg-white/5 p-3">
+                        <div class="text-xs text-slate-600 dark:text-slate-400">Prompt</div>
+                        <div class="font-medium">"Dame 12 ideas, 4 reels, 4 carruseles, 4 stories para mi negocio..."</div>
+                      </div>
+                      <div class="rounded-xl bg-gradient-to-r from-violet-600/15 via-cyan-500/10 to-emerald-500/10 p-3">
+                        <div class="text-xs text-slate-600 dark:text-slate-400">Respuesta</div>
+                        <div class="font-medium">Calendario + copies + hashtags + CTA + métricas</div>
+                      </div>
+                    </div>
+                    <div class="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-violet-500/20 blur-2xl"></div>
+                  </div>
+
+                  <div class="col-span-12 sm:col-span-5 grid gap-4">
+                    <div class="rounded-2xl bg-slate-950/5 dark:bg-white/5 p-4 relative overflow-hidden">
+                      <div class="flex items-start justify-between gap-3">
+                        <div>
+                          <div class="text-xs text-slate-600 dark:text-slate-400">WhatsApp Business</div>
+                          <div class="mt-1 font-semibold">Ventas con catálogos</div>
+                        </div>
+                        <div class="h-9 w-9 rounded-xl bg-emerald-500 text-white grid place-items-center">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M9.2 9.1c.2-.5.4-.6.8-.6h.7c.2 0 .4.1.5.3l1 1.7c.1.2.1.5 0 .7l-.5.7c.6 1 1.4 1.8 2.4 2.4l.7-.5c.2-.1.5-.1.7 0l1.7 1c.2.1.3.3.3.5v.7c0 .4-.1.6-.6.8-.6.3-2.1.6-4.2-.7-2.4-1.4-3.9-3.9-4.1-4.2-1.3-2.1-1-3.6-.7-4.2Z" fill="currentColor" opacity=".85"/>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="mt-3 text-sm text-slate-700 dark:text-slate-300">Mensajes rápidos, etiquetas, automatizaciones y embudos.</div>
+                      <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-emerald-500/15 blur-2xl"></div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-950/5 dark:bg-white/5 p-4 relative overflow-hidden">
+                      <div class="flex items-start justify-between gap-3">
+                        <div>
+                          <div class="text-xs text-slate-600 dark:text-slate-400">Canva</div>
+                          <div class="mt-1 font-semibold">Diseño pro en minutos</div>
+                        </div>
+                        <div class="h-9 w-9 rounded-xl bg-cyan-500 text-white grid place-items-center">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 20c4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8 3.6 8 8 8Z" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M9.5 15.9c.7.2 1.4.2 2.1 0 1.2-.4 2.2-1.4 2.6-2.7.2-.7.2-1.4 0-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="mt-3 text-sm text-slate-700 dark:text-slate-300">Plantillas, branding, reels y carruseles con consistencia.</div>
+                      <div class="absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-cyan-500/15 blur-2xl"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-5 grid sm:grid-cols-3 gap-3">
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                    <div class="text-xs text-slate-600 dark:text-slate-400">Industria</div>
+                    <div class="font-semibold">Empresas & emprendedores</div>
+                  </div>
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                    <div class="text-xs text-slate-600 dark:text-slate-400">Formato</div>
+                    <div class="font-semibold">Online / Presencial</div>
+                  </div>
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                    <div class="text-xs text-slate-600 dark:text-slate-400">Enfoque</div>
+                    <div class="font-semibold">Resultados medibles</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating chips / decor -->
+              <div class="pointer-events-none">
+                <div class="floaty absolute -left-4 top-16 rotate-[-6deg] px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/10 border border-slate-200/60 dark:border-white/10 text-xs font-semibold">Prompt Engineering</div>
+                <div class="drift absolute -right-4 top-24 rotate-[7deg] px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/10 border border-slate-200/60 dark:border-white/10 text-xs font-semibold">Social Media</div>
+                <div class="floaty absolute left-10 -bottom-4 rotate-[5deg] px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/10 border border-slate-200/60 dark:border-white/10 text-xs font-semibold">WhatsApp Funnels</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social strip -->
+        <div class="mt-10 reveal">
+          <div class="rounded-2xl glass ringbrand p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="text-sm font-semibold">Conecta con iCurs@</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400">Atención rápida y contenido semanal</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a class="px-4 h-10 rounded-xl bg-emerald-500 text-white font-semibold grid place-items-center" href="https://wa.me/526865909583" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="px-4 h-10 rounded-xl bg-gradient-to-r from-fuchsia-600 to-rose-500 text-white font-semibold grid place-items-center" href="https://www.instagram.com/icursoconsultoria2025/" target="_blank" rel="noopener">Instagram</a>
+              <a class="px-4 h-10 rounded-xl bg-blue-600 text-white font-semibold grid place-items-center" href="https://www.facebook.com/profile.php?id=61581899451056" target="_blank" rel="noopener">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="servicios" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Servicios que se sienten <span class="gradtext">premium</span></h2>
+            <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Consultoría, capacitación y acompañamiento: combinamos estrategia + ejecución + medición. Te llevamos de “no sé por dónde empezar” a un sistema operativo digital claro.</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-filter="all" class="filterBtn h-10 px-4 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">Todo</button>
+            <button data-filter="consultoria" class="filterBtn h-10 px-4 rounded-xl glass ringbrand font-semibold">Consultoría</button>
+            <button data-filter="formacion" class="filterBtn h-10 px-4 rounded-xl glass ringbrand font-semibold">Formación</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <article class="svc reveal rounded-3xl glass ringbrand p-6 gradborder" data-tags="consultoria">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold">Diagnóstico Digital 360°</h3>
+                <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Mapa claro de prioridades: presencia, mensajería, automatización, contenido y métricas.</p>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-violet-600 text-white grid place-items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <ul class="mt-4 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Auditoría en 60 min</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Roadmap de 4 semanas</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Quick wins y KPIs</li>
+            </ul>
+          </article>
+
+          <article class="svc reveal rounded-3xl glass ringbrand p-6" data-tags="formacion">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold">Bootcamp: ChatGPT Productivo</h3>
+                <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Prompts, flujos, plantillas y casos reales para trabajo y negocio.</p>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white grid place-items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2c2.8 1.7 5.7 2.8 9 3-1 9-4.4 14.6-9 17-4.6-2.4-8-8-9-17 3.3-.2 6.2-1.3 9-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M8.5 12.2 11 14.7l4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                <div class="text-xs text-slate-600 dark:text-slate-400">Incluye</div>
+                <div class="font-semibold">Plantillas</div>
+              </div>
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                <div class="text-xs text-slate-600 dark:text-slate-400">Modo</div>
+                <div class="font-semibold">Hands-on</div>
+              </div>
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                <div class="text-xs text-slate-600 dark:text-slate-400">Duración</div>
+                <div class="font-semibold">4-8h</div>
+              </div>
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">
+                <div class="text-xs text-slate-600 dark:text-slate-400">Resultado</div>
+                <div class="font-semibold">Sistema de prompts</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="svc reveal rounded-3xl glass ringbrand p-6" data-tags="consultoria formacion">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold">WhatsApp Business: Embudos</h3>
+                <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Automatiza atención, segmenta y convierte con catálogos + guiones + etiquetas.</p>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-emerald-500 text-white grid place-items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M7 9c1.5-1.8 3.4-2.7 5-2.7S15.5 7.2 17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M7 15c1.5 1.8 3.4 2.7 5 2.7s3.5-.9 5-2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 text-sm text-slate-700 dark:text-slate-300">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-violet-600/10 dark:bg-violet-500/15 border border-violet-600/15">Guiones</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/15">Etiquetas</span>
+                <span class="px-3 py-1 rounded-full bg-cyan-500/10 dark:bg-cyan-500/15 border border-cyan-500/15">Automatización</span>
+              </div>
+              <p class="mt-3">Ideal para ventas, soporte y seguimiento sin perder calidez humana.</p>
+            </div>
+          </article>
+
+          <article class="svc reveal rounded-3xl glass ringbrand p-6" data-tags="formacion">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold">Canva Pro: Branding + Contenido</h3>
+                <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Diseña a nivel agencia: tipografías, plantillas, guías, reels y carruseles.</p>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-cyan-500 text-white grid place-items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21s7-4.4 7-11V6l-7-3-7 3v4c0 6.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M9 12.5 11 14.5l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 text-sm text-slate-700 dark:text-slate-300">Entrega: kit de marca, 20 plantillas editables y checklist de publicación.</div>
+          </article>
+
+          <article class="svc reveal rounded-3xl glass ringbrand p-6" data-tags="consultoria">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold">Estrategia de Redes Sociales</h3>
+                <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Contenido que genera confianza: pilares, calendario, copies, y métricas.</p>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white grid place-items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 20a8 8 0 1 0-8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M4 12a8 8 0 0 0 8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M8 13.5c1.2 2.8 6.8 2.8 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M9 10h.01M15 10h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 text-sm text-slate-700 dark:text-slate-300">Incluye dashboard de KPIs y optimización mensual.</div>
+          </article>
+
+          <article class="svc reveal rounded-3xl glass ringbrand p-6" data-tags="consultoria formacion">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold">Implementación con Acompañamiento</h3>
+                <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">No solo aprendes: lo implementas con sesiones guiadas y entregables.</p>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 grid place-items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7h16v10H4V7Z" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M9 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 text-sm text-slate-700 dark:text-slate-300">Perfecto para equipos que necesitan adoptar herramientas rápido y con estándares.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Courses -->
+      <section id="cursos" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal flex items-baseline justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Catálogo de cursos</h2>
+            <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Programas modulares con entregables. Selecciona un foco y arma tu ruta.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="shuffleBtn" class="h-10 px-4 rounded-xl glass ringbrand font-semibold">Sugerir ruta</button>
+            <a href="#planes" class="h-10 px-4 rounded-xl bg-violet-600 text-white font-semibold grid place-items-center">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-3 gap-4">
+          <div class="reveal lg:col-span-2 rounded-3xl gradborder bg-white/60 dark:bg-white/5 ringbrand overflow-hidden">
+            <div class="p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-600 dark:text-slate-400">Ruta recomendada (interactiva)</div>
+                  <div class="mt-1 text-xl font-extrabold">Tu camino en 30 días</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold" id="routeBadge">Estrategia + Ejecución</span>
+                  <button class="h-9 px-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold" id="exportBtn">Exportar</button>
+                </div>
+              </div>
+
+              <ol id="routeList" class="mt-5 grid sm:grid-cols-2 gap-3">
+                <!-- populated by JS -->
+              </ol>
+
+              <div class="mt-5 grid sm:grid-cols-3 gap-3 text-sm">
+                <div class="rounded-2xl bg-white/75 dark:bg-white/5 p-3">
+                  <div class="text-xs text-slate-600 dark:text-slate-400">Formato</div>
+                  <div class="font-semibold">Sesiones + práctica</div>
+                </div>
+                <div class="rounded-2xl bg-white/75 dark:bg-white/5 p-3">
+                  <div class="text-xs text-slate-600 dark:text-slate-400">Incluye</div>
+                  <div class="font-semibold">PDF + templates</div>
+                </div>
+                <div class="rounded-2xl bg-white/75 dark:bg-white/5 p-3">
+                  <div class="text-xs text-slate-600 dark:text-slate-400">Objetivo</div>
+                  <div class="font-semibold">Resultados medibles</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="reveal rounded-3xl glass ringbrand p-6">
+            <h3 class="text-lg font-bold">Temas disponibles</h3>
+            <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">Haz clic para agregar al plan.</p>
+            <div id="topicChips" class="mt-4 flex flex-wrap gap-2">
+              <!-- chips populated -->
+            </div>
+            <div class="mt-5">
+              <button id="clearRoute" class="w-full h-11 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">Limpiar ruta</button>
+              <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Tip: arma una ruta combinando IA + Diseño + Mensajería.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Resources -->
+      <section id="recursos" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Recursos</h2>
+            <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Biblioteca demo (puedes reemplazar con tus PDFs reales). Descarga checklists, guías y plantillas.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="resSearch" type="search" placeholder="Buscar (ej. WhatsApp, Canva, prompts)" class="h-11 w-full md:w-80 rounded-xl px-4 bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10" />
+          </div>
+        </div>
+
+        <div id="resGrid" class="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- populated -->
+        </div>
+      </section>
+
+      <!-- Method -->
+      <section id="metodo" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal rounded-3xl gradborder bg-white/60 dark:bg-white/5 ringbrand overflow-hidden">
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Método iCurs@: <span class="gradtext">Aprende → Aplica → Mide</span></h2>
+                <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Cada programa incluye entregables; no vendemos teoría, vendemos avance real. Lo que aprendes se convierte en activos: prompts, guiones, calendarios, templates y dashboards.</p>
+              </div>
+              <a href="https://wa.me/526865909583" target="_blank" rel="noopener" class="h-11 px-4 rounded-xl bg-emerald-500 text-white font-semibold grid place-items-center">Pedir diagnóstico</a>
+            </div>
+
+            <div class="mt-7 grid lg:grid-cols-3 gap-4">
+              <div class="rounded-3xl glass ringbrand p-6">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-violet-600 text-white grid place-items-center font-extrabold">1</div>
+                  <div>
+                    <div class="font-bold">Claridad</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400">Diagnóstico y objetivos</div>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm text-slate-700 dark:text-slate-300">Definimos tu oferta, tu audiencia y los KPIs que importan, sin humo.</p>
+              </div>
+
+              <div class="rounded-3xl glass ringbrand p-6">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-cyan-500 text-white grid place-items-center font-extrabold">2</div>
+                  <div>
+                    <div class="font-bold">Sistema</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400">Plantillas y flujos</div>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm text-slate-700 dark:text-slate-300">Creamos un sistema replicable: contenido, prompts, mensajería y diseño.</p>
+              </div>
+
+              <div class="rounded-3xl glass ringbrand p-6">
+                <div class="flex items-center gap-3">
+                  <div class="h-11 w-11 rounded-2xl bg-emerald-500 text-white grid place-items-center font-extrabold">3</div>
+                  <div>
+                    <div class="font-bold">Crecimiento</div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400">Métricas y optimización</div>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm text-slate-700 dark:text-slate-300">Medimos, iteramos y escalamos con experimentos controlados y aprendizaje continuo.</p>
+              </div>
+            </div>
+
+            <div class="mt-8 grid md:grid-cols-2 gap-4">
+              <div class="rounded-3xl bg-slate-950/5 dark:bg-white/5 p-6">
+                <div class="text-xs text-slate-600 dark:text-slate-400">Ejemplo: Prompt Pack</div>
+                <div class="mt-2 font-extrabold text-xl">Prompts para contenido, ventas y soporte</div>
+                <div class="mt-3 text-sm text-slate-700 dark:text-slate-300">Convierte tareas repetitivas en un flujo guiado: ideación → redacción → diseño → publicación → medición.</div>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                  <span class="px-3 py-1 rounded-full bg-violet-600/10 border border-violet-600/15">Contenido</span>
+                  <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/15">Reels</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/15">Atención</span>
+                  <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/15">Ventas</span>
+                </div>
+              </div>
+
+              <div class="rounded-3xl bg-slate-950/5 dark:bg-white/5 p-6">
+                <div class="text-xs text-slate-600 dark:text-slate-400">Ejemplo: WhatsApp OS</div>
+                <div class="mt-2 font-extrabold text-xl">Guiones + Catálogo + Etiquetas</div>
+                <div class="mt-3 text-sm text-slate-700 dark:text-slate-300">Estructura profesional de atención: mensaje de bienvenida, calificación, seguimiento y cierre.</div>
+                <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">Botones & respuestas rápidas</div>
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">Segmentación por etiquetas</div>
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">Catálogo y listas</div>
+                  <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">Seguimiento inteligente</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Case results -->
+      <section id="casos" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Resultados que importan</h2>
+          <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Ejemplos demostrativos (puedes reemplazar por casos reales). Enfoque en eficiencia, claridad y conversión.</p>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-3 gap-4">
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <div class="text-xs text-slate-600 dark:text-slate-400">Caso: Emprendimiento local</div>
+            <div class="mt-2 text-xl font-extrabold">+38% más respuestas</div>
+            <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">Con WhatsApp Business: etiquetas, guiones y mensajes rápidos.</p>
+            <div class="mt-4 rounded-2xl bg-white/70 dark:bg-white/5 p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-600 dark:text-slate-400">SLA de respuesta</span>
+                <span class="text-xs font-semibold">-42%</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200/70 dark:bg-white/10 overflow-hidden">
+                <div class="h-full w-[68%] bg-gradient-to-r from-emerald-500 to-cyan-400"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <div class="text-xs text-slate-600 dark:text-slate-400">Caso: Marca personal</div>
+            <div class="mt-2 text-xl font-extrabold">Calendario en 1 hora</div>
+            <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">Con ChatGPT + plantillas: ideación, copies, CTA y guion de reels.</p>
+            <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">12 ideas</div>
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">4 reels</div>
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">4 carruseles</div>
+              <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-3">Dashboard</div>
+            </div>
+          </div>
+
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <div class="text-xs text-slate-600 dark:text-slate-400">Caso: Equipo comercial</div>
+            <div class="mt-2 text-xl font-extrabold">Guiones coherentes</div>
+            <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">Unificamos tono, objeciones, y seguimiento; menos fricción, más cierres.</p>
+            <div class="mt-4 rounded-2xl bg-white/70 dark:bg-white/5 p-4">
+              <div class="text-xs text-slate-600 dark:text-slate-400">Nivel de estandarización</div>
+              <div class="mt-2 flex items-center gap-2">
+                <div class="h-2 flex-1 rounded-full bg-slate-200/70 dark:bg-white/10 overflow-hidden"><div class="h-full w-[78%] bg-gradient-to-r from-violet-600 to-rose-500"></div></div>
+                <div class="text-xs font-semibold">78%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="planes" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Planes</h2>
+            <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Monetización premium: selecciona un plan y solicita una propuesta. (Valores demo; ajusta a tu oferta real.)</p>
+          </div>
+          <div class="rounded-2xl glass ringbrand p-3 flex items-center gap-3">
+            <span class="text-xs text-slate-600 dark:text-slate-400">Moneda</span>
+            <select id="currency" class="h-10 rounded-xl px-3 bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-sm">
+              <option value="MXN">MXN</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-3 gap-4">
+          <article class="reveal rounded-3xl glass ringbrand p-6">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold">Starter</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Para iniciar con claridad</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold">Popular</span>
+            </div>
+            <div class="mt-4 text-4xl font-extrabold" data-price="starter">$4,900</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Diagnóstico + 2 sesiones + kit inicial</div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Auditoría + roadmap</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> 20 prompts</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Checklist de publicación</li>
+            </ul>
+            <button data-plan="Starter" class="mt-6 w-full h-11 rounded-xl bg-violet-600 text-white font-semibold planBtn">Solicitar</button>
+          </article>
+
+          <article class="reveal rounded-3xl gradborder bg-white/60 dark:bg-white/5 ringbrand p-6">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold">Growth</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Sistema completo en 30 días</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-semibold">Best value</span>
+            </div>
+            <div class="mt-4 text-4xl font-extrabold" data-price="growth">$14,900</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">6 sesiones + implementación guiada</div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> WhatsApp funnels</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Kit Canva (20 templates)</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Calendario y dashboard KPI</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> SOPs (procedimientos)</li>
+            </ul>
+            <button data-plan="Growth" class="mt-6 w-full h-11 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold planBtn">Agendar llamada</button>
+          </article>
+
+          <article class="reveal rounded-3xl glass ringbrand p-6">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold">Enterprise</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Equipos y empresas</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-semibold">Custom</span>
+            </div>
+            <div class="mt-4 text-4xl font-extrabold" data-price="enterprise">$39,000</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Capacitación + consultoría + acompañamiento</div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Talleres para equipos</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Playbooks de ventas y marketing</li>
+              <li class="flex gap-2"><span class="text-emerald-600 dark:text-emerald-400">✓</span> Seguimiento mensual</li>
+            </ul>
+            <button data-plan="Enterprise" class="mt-6 w-full h-11 rounded-xl bg-emerald-500 text-white font-semibold planBtn">Solicitar propuesta</button>
+          </article>
+        </div>
+
+        <div class="mt-8 reveal rounded-3xl glass ringbrand p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div>
+            <div class="text-sm font-semibold">¿Necesitas un plan a medida?</div>
+            <div class="text-sm text-slate-700 dark:text-slate-300">Armo una propuesta basada en tu industria, equipo y objetivos (con entregables claros).</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a class="h-11 px-4 rounded-xl bg-emerald-500 text-white font-semibold grid place-items-center" href="https://wa.me/526865909583" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="h-11 px-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-rose-500 text-white font-semibold grid place-items-center" href="https://www.instagram.com/icursoconsultoria2025/" target="_blank" rel="noopener">Instagram</a>
+            <a class="h-11 px-4 rounded-xl bg-blue-600 text-white font-semibold grid place-items-center" href="https://www.facebook.com/profile.php?id=61581899451056" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="reveal">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Preguntas frecuentes</h2>
+          <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Respuestas rápidas para decidir con claridad.</p>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-2 gap-4">
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <button class="faqBtn w-full text-left flex items-start justify-between gap-4">
+              <div>
+                <div class="font-bold">¿Los cursos son para principiantes?</div>
+                <div class="mt-1 text-sm text-slate-700 dark:text-slate-300">Sí: también tenemos nivel intermedio y avanzado.</div>
+              </div>
+              <span class="faqIcon text-slate-500">+</span>
+            </button>
+            <div class="faqBody hidden mt-4 text-sm text-slate-700 dark:text-slate-300">Diseñamos rutas por nivel. Si eres principiante, iniciamos con fundamentos y un plan de práctica. Si eres avanzado, optimizamos flujos y métricas.</div>
+          </div>
+
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <button class="faqBtn w-full text-left flex items-start justify-between gap-4">
+              <div>
+                <div class="font-bold">¿Incluyen materiales en PDF?</div>
+                <div class="mt-1 text-sm text-slate-700 dark:text-slate-300">Sí: guías, checklists y plantillas editables.</div>
+              </div>
+              <span class="faqIcon text-slate-500">+</span>
+            </button>
+            <div class="faqBody hidden mt-4 text-sm text-slate-700 dark:text-slate-300">Los recursos se entregan por módulo. Aquí mostramos una biblioteca demo; puedes cargar tus PDFs reales y links.</div>
+          </div>
+
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <button class="faqBtn w-full text-left flex items-start justify-between gap-4">
+              <div>
+                <div class="font-bold">¿Trabajan con empresas?</div>
+                <div class="mt-1 text-sm text-slate-700 dark:text-slate-300">Sí: talleres, consultoría e implementación.</div>
+              </div>
+              <span class="faqIcon text-slate-500">+</span>
+            </button>
+            <div class="faqBody hidden mt-4 text-sm text-slate-700 dark:text-slate-300">Adaptamos el programa al rol: ventas, marketing, atención, administrativos o dirección. Incluimos estándares, playbooks y seguimiento.</div>
+          </div>
+
+          <div class="reveal rounded-3xl glass ringbrand p-6">
+            <button class="faqBtn w-full text-left flex items-start justify-between gap-4">
+              <div>
+                <div class="font-bold">¿El “login” es real?</div>
+                <div class="mt-1 text-sm text-slate-700 dark:text-slate-300">Es un autenticador demo en front-end.</div>
+              </div>
+              <span class="faqIcon text-slate-500">+</span>
+            </button>
+            <div class="faqBody hidden mt-4 text-sm text-slate-700 dark:text-slate-300">Este sitio es un single-page demo. Para un login real se requiere backend (Firebase, Supabase, etc.). Aun así, el UI/UX ya queda listo y profesional.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="mx-auto max-w-7xl px-4 pb-14 sm:pb-20">
+        <div class="reveal rounded-[34px] gradborder bg-white/60 dark:bg-white/5 ringbrand overflow-hidden">
+          <div class="p-7 sm:p-10 relative">
+            <div class="absolute -top-24 -right-28 h-72 w-72 rounded-full bg-violet-600/25 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-28 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl"></div>
+            <div class="relative">
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Construyamos tu <span class="gradtext">sistema digital</span></h2>
+              <p class="mt-3 text-slate-700 dark:text-slate-300 max-w-2xl">Si quieres un sitio y una oferta que se sientan de “nivel millón”, el secreto está en el sistema: claridad, procesos y activos listos.</p>
+              <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <a href="https://wa.me/526865909583" target="_blank" rel="noopener" class="h-12 px-5 rounded-xl bg-emerald-500 text-white font-semibold grid place-items-center">WhatsApp: cotizar ahora</a>
+                <a href="#servicios" class="h-12 px-5 rounded-xl glass ringbrand font-semibold grid place-items-center">Ver servicios</a>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <span class="px-3 py-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/60 dark:border-white/10">Canva</span>
+                <span class="px-3 py-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/60 dark:border-white/10">ChatGPT</span>
+                <span class="px-3 py-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/60 dark:border-white/10">Redes Sociales</span>
+                <span class="px-3 py-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/60 dark:border-white/10">WhatsApp Business</span>
+                <span class="px-3 py-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/60 dark:border-white/10">IA actual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/70 dark:border-white/10">
+      <div class="mx-auto max-w-7xl px-4 py-10">
+        <div class="grid lg:grid-cols-4 gap-6">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl gradborder grid place-items-center bg-white/60 dark:bg-white/5">
+                <span class="font-extrabold gradtext">i@</span>
+              </div>
+              <div>
+                <div class="font-extrabold">iCurs@</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">Consultoría y Formación de Talento</div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-700 dark:text-slate-300">Tecnología actual, capacitación y acompañamiento para resultados medibles.</p>
+          </div>
+
+          <div>
+            <div class="font-bold">Secciones</div>
+            <div class="mt-3 grid gap-2 text-sm">
+              <a class="hover:underline" href="#servicios">Servicios</a>
+              <a class="hover:underline" href="#cursos">Cursos</a>
+              <a class="hover:underline" href="#recursos">Recursos</a>
+              <a class="hover:underline" href="#planes">Planes</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold">Social</div>
+            <div class="mt-3 grid gap-2 text-sm">
+              <a class="hover:underline" href="https://wa.me/526865909583" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="hover:underline" href="https://www.instagram.com/icursoconsultoria2025/" target="_blank" rel="noopener">Instagram</a>
+              <a class="hover:underline" href="https://www.facebook.com/profile.php?id=61581899451056" target="_blank" rel="noopener">Facebook</a>
+            </div>
+          </div>
+
+          <div class="rounded-3xl glass ringbrand p-5">
+            <div class="font-bold">Mini diagnóstico (demo)</div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Responde 3 preguntas y recibe una ruta sugerida.</p>
+            <div class="mt-3 grid gap-2 text-sm">
+              <label class="text-xs text-slate-600 dark:text-slate-400">Tu objetivo</label>
+              <select id="goal" class="h-10 rounded-xl px-3 bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
+                <option value="ventas">Vender más</option>
+                <option value="contenido">Mejor contenido</option>
+                <option value="productividad">Productividad con IA</option>
+              </select>
+              <label class="text-xs text-slate-600 dark:text-slate-400">Nivel</label>
+              <select id="lvl" class="h-10 rounded-xl px-3 bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
+                <option value="inicio">Inicio</option>
+                <option value="medio">Intermedio</option>
+                <option value="pro">Pro</option>
+              </select>
+              <button id="diagBtn" class="mt-2 h-11 rounded-xl bg-violet-600 text-white font-semibold">Generar ruta</button>
+              <div id="diagOut" class="text-xs text-slate-600 dark:text-slate-400"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+          <div>© <span id="year"></span> iCurs@ Consultoría y Formación de Talento. Todos los derechos reservados.</div>
+          <div class="flex items-center gap-3">
+            <a href="#top" class="hover:underline">Volver arriba</a>
+            <span>•</span>
+            <button id="openShortcuts" class="hover:underline">Atajos</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Auth modal -->
+    <div id="authModal" class="fixed inset-0 hidden items-center justify-center p-4 z-[60]">
+      <div class="absolute inset-0 bg-slate-950/40" data-close="true"></div>
+      <div class="relative w-full max-w-lg rounded-[28px] gradborder bg-white/80 dark:bg-[#0A0A14]/75 ringbrand overflow-hidden">
+        <div class="p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-xs text-slate-600 dark:text-slate-400">Acceso (demo)</div>
+              <h3 class="mt-1 text-2xl font-extrabold tracking-tight">Inicia sesión</h3>
+              <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">UI profesional con autenticación simulada (local). Para producción se integra backend.</p>
+            </div>
+            <button id="authClose" class="h-10 w-10 rounded-xl glass ringbrand grid place-items-center" aria-label="Cerrar">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+
+          <div class="mt-5 grid gap-3">
+            <div class="rounded-2xl bg-white/70 dark:bg-white/5 p-4 border border-slate-200/60 dark:border-white/10">
+              <label class="text-xs text-slate-600 dark:text-slate-400">Correo</label>
+              <input id="email" type="email" class="mt-2 h-11 w-full rounded-xl px-4 bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10" placeholder="tu@correo.com" autocomplete="email" />
+              <label class="mt-4 block text-xs text-slate-600 dark:text-slate-400">Password</label>
+              <div class="mt-2 flex gap-2">
+                <input id="password" type="password" class="h-11 flex-1 rounded-xl px-4 bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10" placeholder="••••••••" autocomplete="current-password" />
+                <button id="togglePw" class="h-11 px-4 rounded-xl glass ringbrand font-semibold">Ver</button>
+              </div>
+              <div id="authMsg" class="mt-3 text-xs text-slate-600 dark:text-slate-400"></div>
+
+              <div class="mt-4 grid sm:grid-cols-2 gap-2">
+                <button id="loginBtn" class="h-11 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">Entrar</button>
+                <button id="signupBtn" class="h-11 rounded-xl bg-violet-600 text-white font-semibold">Crear cuenta</button>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+                <button id="demoBtn" class="hover:underline">Autorrellenar demo</button>
+                <button id="logoutBtn" class="hover:underline hidden">Cerrar sesión</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-r from-violet-600/15 via-cyan-500/10 to-emerald-500/10 p-4 border border-slate-200/50 dark:border-white/10">
+              <div class="text-sm font-semibold">Acceso desbloquea (demo)</div>
+              <ul class="mt-2 text-sm text-slate-700 dark:text-slate-300 space-y-1">
+                <li>• Descargas rápidas de recursos</li>
+                <li>• Ruta personalizada guardada</li>
+                <li>• Prompts premium</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shortcuts modal -->
+    <div id="shortcuts" class="fixed inset-0 hidden items-center justify-center p-4 z-[55]">
+      <div class="absolute inset-0 bg-slate-950/40" data-close="true"></div>
+      <div class="relative w-full max-w-md rounded-[26px] glass ringbrand p-6">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">Teclado</div>
+            <div class="text-xl font-extrabold">Atajos</div>
+          </div>
+          <button id="closeShortcuts" class="h-10 w-10 rounded-xl glass ringbrand grid place-items-center">✕</button>
+        </div>
+        <div class="mt-4 grid gap-3 text-sm">
+          <div class="flex items-center justify-between"><span>Tema</span><kbd class="px-2 py-1 rounded-lg bg-slate-900/5 dark:bg-white/10">T</kbd></div>
+          <div class="flex items-center justify-between"><span>Login</span><kbd class="px-2 py-1 rounded-lg bg-slate-900/5 dark:bg-white/10">L</kbd></div>
+          <div class="flex items-center justify-between"><span>Buscar recursos</span><kbd class="px-2 py-1 rounded-lg bg-slate-900/5 dark:bg-white/10">/</kbd></div>
+          <div class="flex items-center justify-between"><span>WhatsApp</span><kbd class="px-2 py-1 rounded-lg bg-slate-900/5 dark:bg-white/10">W</kbd></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] hidden">
+      <div class="rounded-2xl glass ringbrand px-4 py-3 text-sm"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // -------- Theme (dark/light) with persistence
+    const root = document.documentElement;
+    const body = document.body;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function setTheme(mode){
+      const isDark = mode === 'dark';
+      body.classList.toggle('dark', isDark);
+      localStorage.setItem('icurso_theme', mode);
+      themeIcon.textContent = isDark ? '◑' : '◐';
+      if(themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
+    }
+
+    const savedTheme = localStorage.getItem('icurso_theme');
+    if(savedTheme){
+      setTheme(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const next = body.classList.contains('dark') ? 'light' : 'dark';
+      setTheme(next);
+      toast(`Tema: ${next}`);
+    });
+
+    // -------- Mobile menu
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // -------- Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // -------- Services filter
+    const filterBtns = document.querySelectorAll('.filterBtn');
+    const services = document.querySelectorAll('.svc');
+
+    function setFilter(tag){
+      filterBtns.forEach(b => {
+        const isActive = b.dataset.filter === tag;
+        b.classList.toggle('bg-slate-900', isActive);
+        b.classList.toggle('text-white', isActive);
+        b.classList.toggle('dark:bg-white', isActive);
+        b.classList.toggle('dark:text-slate-900', isActive);
+      });
+      services.forEach(card => {
+        const tags = (card.dataset.tags || '').split(' ');
+        const show = tag === 'all' || tags.includes(tag);
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    filterBtns.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+
+    // -------- Courses route builder
+    const TOPICS = [
+      { id:'chatgpt', name:'ChatGPT & Prompt Engineering', icon:'✨', days:7, tag:'IA' },
+      { id:'canva', name:'Canva Pro (Branding + Plantillas)', icon:'🎨', days:7, tag:'Diseño' },
+      { id:'whatsapp', name:'WhatsApp Business (Ventas + Soporte)', icon:'💬', days:7, tag:'Mensajería' },
+      { id:'social', name:'Redes Sociales (Estrategia + Calendario)', icon:'📣', days:7, tag:'Marketing' },
+      { id:'automation', name:'Automatización (Flujos + CRM básico)', icon:'⚙️', days:7, tag:'Ops' },
+      { id:'kpis', name:'Métricas (KPIs + Dashboard)', icon:'📈', days:7, tag:'Data' },
+      { id:'ai-tools', name:'IA actuales (stack 2025)', icon:'🧠', days:7, tag:'IA' },
+      { id:'content', name:'Contenido de alto impacto (Reels/Carruseles)', icon:'🎬', days:7, tag:'Contenido' },
+    ];
+
+    const routeList = document.getElementById('routeList');
+    const topicChips = document.getElementById('topicChips');
+    const clearRoute = document.getElementById('clearRoute');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const routeBadge = document.getElementById('routeBadge');
+
+    let route = JSON.parse(localStorage.getItem('icurso_route') || '[]');
+
+    function saveRoute(){
+      localStorage.setItem('icurso_route', JSON.stringify(route));
+    }
+
+    function pill(label){
+      return `<span class="px-2.5 py-1 rounded-full text-xs bg-slate-900/5 dark:bg-white/10 border border-slate-200/60 dark:border-white/10">${label}</span>`;
+    }
+
+    function renderRoute(){
+      if(!routeList) return;
+      if(route.length === 0){
+        routeList.innerHTML = `
+          <li class="col-span-full rounded-2xl bg-slate-950/5 dark:bg-white/5 p-5">
+            <div class="font-semibold">Tu ruta está vacía</div>
+            <div class="mt-1 text-sm text-slate-700 dark:text-slate-300">Selecciona temas (derecha) o presiona “Sugerir ruta”.</div>
+          </li>`;
+      } else {
+        routeList.innerHTML = route.map((t, idx) => `
+          <li class="rounded-2xl bg-white/75 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs text-slate-600 dark:text-slate-400">Módulo ${idx + 1} • ${t.days} días</div>
+                <div class="mt-1 font-semibold">${t.name}</div>
+                <div class="mt-2 flex flex-wrap gap-2">${pill(t.tag)}${pill('Entregables')}</div>
+              </div>
+              <button class="removeTopic h-9 w-9 rounded-xl glass ringbrand grid place-items-center" data-id="${t.id}" aria-label="Quitar">–</button>
+            </div>
+          </li>`
+        ).join('');
+      }
+
+      const tags = [...new Set(route.map(r => r.tag))];
+      routeBadge.textContent = tags.length ? tags.join(' + ') : 'Estrategia + Ejecución';
+
+      document.querySelectorAll('.removeTopic').forEach(btn => {
+        btn.addEventListener('click', () => {
+          route = route.filter(x => x.id !== btn.dataset.id);
+          saveRoute();
+          renderRoute();
+        });
+      });
+    }
+
+    function renderChips(){
+      topicChips.innerHTML = TOPICS.map(t => {
+        const active = route.some(r => r.id === t.id);
+        return `
+          <button data-id="${t.id}" class="topicChip px-3 py-2 rounded-xl border ${active ? 'bg-violet-600 text-white border-violet-600' : 'bg-white/70 dark:bg-white/5 border-slate-200/70 dark:border-white/10'} text-sm font-semibold hover:opacity-95">
+            <span class="mr-1">${t.icon}</span>${t.name}
+          </button>`;
+      }).join('');
+
+      document.querySelectorAll('.topicChip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const t = TOPICS.find(x => x.id === id);
+          if(!t) return;
+          const exists = route.some(r => r.id === id);
+          if(exists){
+            route = route.filter(r => r.id !== id);
+          } else {
+            route = [...route, t];
+          }
+          saveRoute();
+          renderChips();
+          renderRoute();
+        });
+      });
+    }
+
+    clearRoute?.addEventListener('click', () => {
+      route = [];
+      saveRoute();
+      renderChips();
+      renderRoute();
+      toast('Ruta limpiada');
+    });
+
+    shuffleBtn?.addEventListener('click', () => {
+      const pick = (arr, n) => [...arr].sort(()=>Math.random()-0.5).slice(0,n);
+      route = pick(TOPICS, 4);
+      saveRoute();
+      renderChips();
+      renderRoute();
+      toast('Ruta sugerida lista');
+    });
+
+    exportBtn?.addEventListener('click', async () => {
+      const text = route.length ? route.map((t,i)=>`${i+1}. ${t.name} (${t.days} días)`).join('\n') : 'Ruta vacía';
+      try{
+        await navigator.clipboard.writeText(`Ruta iCurs@ (30 días)\n\n${text}`);
+        toast('Ruta copiada al portapapeles');
+      } catch {
+        toast('No se pudo copiar.');
+      }
+    });
+
+    renderChips();
+    renderRoute();
+
+    // -------- Resources (demo PDFs)
+    function miniPdfDataUri(title, subtitle){
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6D28D9"/>
+              <stop offset=".45" stop-color="#A855F7"/>
+              <stop offset="1" stop-color="#06B6D4"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="630" fill="#0b0b12"/>
+          <circle cx="250" cy="160" r="180" fill="url(#g)" opacity=".30"/>
+          <circle cx="980" cy="500" r="220" fill="#10B981" opacity=".18"/>
+          <text x="85" y="250" font-family="ui-sans-serif, system-ui" font-size="62" fill="#fff" font-weight="800">${title}</text>
+          <text x="85" y="325" font-family="ui-sans-serif, system-ui" font-size="32" fill="#cbd5e1">${subtitle}</text>
+          <text x="85" y="430" font-family="ui-sans-serif, system-ui" font-size="22" fill="#94a3b8">iCurs@ Consultoría y Formación de Talento</text>
+          <text x="85" y="470" font-family="ui-sans-serif, system-ui" font-size="20" fill="#94a3b8">Recurso demo (reemplazar con tu PDF real)</text>
+        </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    }
+
+    const RESOURCES = [
+      { id:'r1', title:'Checklist WhatsApp Business', tags:['whatsapp','ventas','funnels'], desc:'Etiquetas, respuestas rápidas, saludo, catálogo y seguimiento.', cover: miniPdfDataUri('Checklist WhatsApp', 'Estandariza tu atención y ventas') },
+      { id:'r2', title:'30 Prompts para ChatGPT', tags:['chatgpt','ia','prompts'], desc:'Prompts listos para contenido, ventas, soporte y productividad.', cover: miniPdfDataUri('30 Prompts', 'ChatGPT productivo') },
+      { id:'r3', title:'Kit Canva: tipografías y colores', tags:['canva','branding','diseño'], desc:'Guía rápida para un branding consistente y moderno.', cover: miniPdfDataUri('Kit Canva', 'Branding consistente') },
+      { id:'r4', title:'Calendario de contenido (plantilla)', tags:['redes','contenido','marketing'], desc:'Estructura semanal: ideas, reels, carruseles y stories.', cover: miniPdfDataUri('Calendario', 'Planeación semanal') },
+      { id:'r5', title:'KPIs básicos de redes sociales', tags:['kpi','metricas','dashboard'], desc:'Mide lo importante: alcance, retención, clics y conversión.', cover: miniPdfDataUri('KPIs', 'Mide y optimiza') },
+      { id:'r6', title:'Mapa de herramientas IA 2025', tags:['ia','herramientas','productividad'], desc:'Stack sugerido: escritura, diseño, video, automatización.', cover: miniPdfDataUri('IA 2025', 'Stack actualizado') },
+    ];
+
+    const resGrid = document.getElementById('resGrid');
+    const resSearch = document.getElementById('resSearch');
+
+    function downloadDemoPdf(resource){
+      // Create minimal PDF-like text blob (for demo). Browsers will download it.
+      const content = `iCurs@ - Recurso DEMO\n\n${resource.title}\n\n${resource.desc}\n\nTags: ${resource.tags.join(', ')}\n\nNota: Reemplaza esta descarga demo por tu PDF real.`;
+      const blob = new Blob([content], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = resource.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase() + '.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 800);
+    }
+
+    function renderResources(q=''){
+      const query = q.trim().toLowerCase();
+      const filtered = RESOURCES.filter(r => {
+        if(!query) return true;
+        return r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query) || r.tags.some(t => t.includes(query));
+      });
+
+      resGrid.innerHTML = filtered.map(r => `
+        <article class="reveal rounded-3xl glass ringbrand overflow-hidden">
+          <div class="h-40 bg-slate-900/5 dark:bg-white/5 overflow-hidden">
+            <img alt="${r.title}" src="${r.cover}" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-extrabold">${r.title}</h3>
+                <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">${r.desc}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs bg-violet-600/10 dark:bg-violet-500/15 border border-violet-600/15">PDF</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2 text-xs">
+              ${r.tags.slice(0,4).map(t => `<span class="px-2.5 py-1 rounded-full bg-white/70 dark:bg-white/5 border border-slate-200/60 dark:border-white/10">#${t}</span>`).join('')}
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="dlBtn flex-1 h-11 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold" data-id="${r.id}">Descargar</button>
+              <button class="copyBtn h-11 px-4 rounded-xl glass ringbrand font-semibold" data-id="${r.id}">Copiar</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // observe new reveals
+      document.querySelectorAll('#resGrid .reveal').forEach(el => io.observe(el));
+
+      document.querySelectorAll('.dlBtn').forEach(btn => btn.addEventListener('click', () => {
+        const r = RESOURCES.find(x => x.id === btn.dataset.id);
+        if(!r) return;
+        if(!isLoggedIn()){
+          toast('Inicia sesión para descargar (demo)');
+          openAuth();
+          return;
+        }
+        downloadDemoPdf(r);
+        toast('Descarga iniciada');
+      }));
+
+      document.querySelectorAll('.copyBtn').forEach(btn => btn.addEventListener('click', async () => {
+        const r = RESOURCES.find(x => x.id === btn.dataset.id);
+        if(!r) return;
+        try{
+          await navigator.clipboard.writeText(`${r.title} — ${r.desc}`);
+          toast('Copiado');
+        } catch {
+          toast('No se pudo copiar');
+        }
+      }));
+    }
+
+    renderResources('');
+    resSearch?.addEventListener('input', (e) => renderResources(e.target.value));
+
+    // -------- Pricing currency switch (demo conversion)
+    const currency = document.getElementById('currency');
+    const priceEls = document.querySelectorAll('[data-price]');
+    const PRICES = {
+      MXN: { starter: 4900, growth: 14900, enterprise: 39000 },
+      USD: { starter: 290, growth: 890, enterprise: 2350 },
+    };
+
+    function fmt(n, cur){
+      return new Intl.NumberFormat('es-MX', {style:'currency', currency: cur, maximumFractionDigits: 0}).format(n);
+    }
+
+    function renderPrices(cur){
+      priceEls.forEach(el => {
+        const key = el.dataset.price;
+        el.textContent = fmt(PRICES[cur][key], cur);
+      });
+    }
+
+    currency?.addEventListener('change', () => {
+      renderPrices(currency.value);
+      toast('Moneda actualizada');
+    });
+    renderPrices(currency?.value || 'MXN');
+
+    // -------- FAQ accordion
+    document.querySelectorAll('.faqBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('div');
+        const body = card.querySelector('.faqBody');
+        const icon = card.querySelector('.faqIcon');
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', isOpen);
+        icon.textContent = isOpen ? '+' : '–';
+      });
+    });
+
+    // -------- Auth (demo local: signup/login)
+    const authModal = document.getElementById('authModal');
+    const authOpen = document.getElementById('authOpen');
+    const authClose = document.getElementById('authClose');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const togglePw = document.getElementById('togglePw');
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    const demoBtn = document.getElementById('demoBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const authMsg = document.getElementById('authMsg');
+
+    function getUsers(){
+      return JSON.parse(localStorage.getItem('icurso_users') || '{}');
+    }
+    function setUsers(obj){
+      localStorage.setItem('icurso_users', JSON.stringify(obj));
+    }
+    function isLoggedIn(){
+      return !!localStorage.getItem('icurso_session');
+    }
+
+    function setSession(userEmail){
+      localStorage.setItem('icurso_session', JSON.stringify({email:userEmail, at: Date.now()}));
+      updateAuthUI();
+    }
+
+    function clearSession(){
+      localStorage.removeItem('icurso_session');
+      updateAuthUI();
+    }
+
+    function updateAuthUI(){
+      const session = JSON.parse(localStorage.getItem('icurso_session') || 'null');
+      const logged = !!session;
+      authOpen.textContent = logged ? 'Mi cuenta' : 'Entrar';
+      if(logoutBtn) logoutBtn.classList.toggle('hidden', !logged);
+      if(authMsg) authMsg.textContent = logged ? `Sesión activa: ${session.email}` : 'Tip: crea una cuenta demo o usa el autorrelleno.';
+    }
+
+    function openAuth(){
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      setTimeout(() => email?.focus(), 50);
+      updateAuthUI();
+    }
+
+    function closeAuth(){
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    authOpen?.addEventListener('click', openAuth);
+    authClose?.addEventListener('click', closeAuth);
+    authModal?.addEventListener('click', (e) => {
+      if(e.target?.dataset?.close) closeAuth();
+    });
+
+    togglePw?.addEventListener('click', () => {
+      const isPw = password.type === 'password';
+      password.type = isPw ? 'text' : 'password';
+      togglePw.textContent = isPw ? 'Ocultar' : 'Ver';
+    });
+
+    function validate(emailVal, pwVal){
+      if(!emailVal || !emailVal.includes('@')) return 'Escribe un correo válido.';
+      if(!pwVal || pwVal.length < 6) return 'Password mínimo 6 caracteres.';
+      return '';
+    }
+
+    signupBtn?.addEventListener('click', () => {
+      const e = email.value.trim().toLowerCase();
+      const p = password.value;
+      const err = validate(e,p);
+      if(err){ authMsg.textContent = err; return; }
+
+      const users = getUsers();
+      if(users[e]){ authMsg.textContent = 'Este correo ya existe. Usa Entrar.'; return; }
+
+      users[e] = { hash: btoa(unescape(encodeURIComponent(p))) };
+      setUsers(users);
+      setSession(e);
+      toast('Cuenta creada (demo)');
+    });
+
+    loginBtn?.addEventListener('click', () => {
+      const e = email.value.trim().toLowerCase();
+      const p = password.value;
+      const err = validate(e,p);
+      if(err){ authMsg.textContent = err; return; }
+
+      const users = getUsers();
+      if(!users[e]){ authMsg.textContent = 'No existe. Crea cuenta.'; return; }
+      const hash = btoa(unescape(encodeURIComponent(p)));
+      if(users[e].hash !== hash){ authMsg.textContent = 'Password incorrecto.'; return; }
+
+      setSession(e);
+      toast('Bienvenida/o');
+    });
+
+    demoBtn?.addEventListener('click', () => {
+      email.value = 'demo@icurso.mx';
+      password.value = 'icurso2025';
+      authMsg.textContent = 'Listo: crea la cuenta o entra.';
+    });
+
+    logoutBtn?.addEventListener('click', () => {
+      clearSession();
+      toast('Sesión cerrada');
+    });
+
+    updateAuthUI();
+
+    // -------- Plan buttons -> WhatsApp prefill
+    const planBtns = document.querySelectorAll('.planBtn');
+    planBtns.forEach(btn => btn.addEventListener('click', () => {
+      const plan = btn.dataset.plan;
+      const cur = currency?.value || 'MXN';
+      const msg = `Hola iCurs@, me interesa el plan ${plan}. Moneda: ${cur}. Quiero una propuesta para mi negocio/equipo.`;
+      const url = `https://wa.me/526865909583?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+    }));
+
+    // -------- Footer mini-diagnosis
+    const diagBtn = document.getElementById('diagBtn');
+    const diagOut = document.getElementById('diagOut');
+    diagBtn?.addEventListener('click', () => {
+      const goal = document.getElementById('goal').value;
+      const lvl = document.getElementById('lvl').value;
+      const map = {
+        ventas: ['whatsapp','chatgpt','kpis','content'],
+        contenido: ['social','canva','chatgpt','content'],
+        productividad: ['chatgpt','ai-tools','automation','kpis'],
+      };
+      route = map[goal].map(id => TOPICS.find(t => t.id === id)).filter(Boolean);
+      saveRoute();
+      renderChips();
+      renderRoute();
+      diagOut.textContent = `Ruta sugerida (${lvl}): lista en “Cursos”.`;
+      toast('Ruta generada');
+      location.hash = '#cursos';
+    });
+
+    // -------- Shortcuts
+    const shortcuts = document.getElementById('shortcuts');
+    const openShortcuts = document.getElementById('openShortcuts');
+    const closeShortcuts = document.getElementById('closeShortcuts');
+
+    function openKbd(){
+      shortcuts.classList.remove('hidden');
+      shortcuts.classList.add('flex');
+    }
+    function closeKbd(){
+      shortcuts.classList.add('hidden');
+      shortcuts.classList.remove('flex');
+    }
+
+    openShortcuts?.addEventListener('click', openKbd);
+    closeShortcuts?.addEventListener('click', closeKbd);
+    shortcuts?.addEventListener('click', (e) => { if(e.target?.dataset?.close) closeKbd(); });
+
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') { closeAuth(); closeKbd(); }
+      if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
+        if(e.key === '/' && document.activeElement !== resSearch){
+          e.preventDefault();
+          resSearch?.focus();
+        }
+        return;
+      }
+      if(e.key.toLowerCase() === 't') themeBtn.click();
+      if(e.key.toLowerCase() === 'l') openAuth();
+      if(e.key === '/') { e.preventDefault(); resSearch?.focus(); }
+      if(e.key.toLowerCase() === 'w') window.open('https://wa.me/526865909583', '_blank', 'noopener');
+    });
+
+    // -------- Toast
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function toast(message){
+      if(!toastEl) return;
+      toastEl.querySelector('div').textContent = message;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
+    }
+
+    // -------- Misc
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Close mobile menu when resizing to desktop
+    window.addEventListener('resize', () => {
+      if(window.innerWidth >= 1024) mobileMenu?.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
